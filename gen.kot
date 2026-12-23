@@ -1,0 +1,15 @@
+public static main([Ljava/lang/String;)V
+L0:
+    bipush 97
+    istore 0
+    iload 0
+    istore 1
+    iload 0
+    istore 2
+L1:
+    bipush 65
+    istore 3
+L2:
+    bipush 107
+    istore 4
+    return

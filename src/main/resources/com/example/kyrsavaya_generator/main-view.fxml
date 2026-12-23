@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.kyrsavaya_generator.MainController">
+    <padding>
+        <Insets top="8" right="8" bottom="8" left="8"/>
+    </padding>
+
+    <top>
+        <HBox spacing="8" alignment="CENTER_LEFT">
+            <Button fx:id="btnLoad"      text="Открыть файл"/>
+            <Button fx:id="btnSaveFile"  text="Сохранить файл" disable="true"/>
+            <Label  fx:id="fileLabel"    text="файл не выбран"/>
+            <Button fx:id="btnLexer"     text="Лексер"                 disable="true"/>
+            <Button fx:id="btnSyntax"    text="Синтаксис + Семантика"  disable="true"/>
+            <Button fx:id="btnGenerate"  text="Генерация"              disable="true"/>
+            <Button fx:id="btnSave"      text="Сохранить gen.kot"      disable="true"/>
+        </HBox>
+    </top>
+
+    <center>
+        <SplitPane orientation="HORIZONTAL" dividerPositions="0.35, 0.68">
+
+            <!-- СЛЕВА: редактор на всю высоту -->
+            <BorderPane>
+                <top>
+                    <Label text="Исходный код (можно редактировать)"/>
+                </top>
+                <center>
+                    <TextArea fx:id="sourceArea" editable="true" wrapText="false"
+                              promptText="Откройте файл — здесь появится его содержимое"/>
+                </center>
+            </BorderPane>
+
+            <!-- ПОСЕРЕДИНЕ: токены, синтаксис, семантика друг под другом -->
+            <SplitPane orientation="VERTICAL" dividerPositions="0.40, 0.70">
+
+                <BorderPane>
+                    <top>
+                        <Label text="Токены"/>
+                    </top>
+                    <center>
+                        <TableView fx:id="tokensTable">
+                            <columns>
+                                <TableColumn fx:id="colWord" text="СЛОВО"          prefWidth="120"/>
+                                <TableColumn fx:id="colType" text="ТИП"            prefWidth="120"/>
+                                <TableColumn fx:id="colPos"  text="СПИСОК-ПОЗИЦИЯ" prefWidth="140"/>
+                            </columns>
+                        </TableView>
+                    </center>
+                </BorderPane>
+
+                <BorderPane>
+                    <top>
+                        <Label text="Синтаксис (LL)"/>
+                    </top>
+                    <center>
+                        <TextArea fx:id="syntaxArea" editable="false"
+                                  promptText="Синтаксис (LL)"/>
+                    </center>
+                </BorderPane>
+
+                <BorderPane>
+                    <top>
+                        <Label text="Семантика / ошибки"/>
+                    </top>
+                    <center>
+                        <TextArea fx:id="semanticArea" editable="false"
+                                  promptText="Семантика / ошибки"/>
+                    </center>
+                </BorderPane>
+
+            </SplitPane>
+
+            <!-- СПРАВА: байткод на всю высоту -->
+            <BorderPane>
+                <top>
+                    <Label text="Сгенерированный байткод"/>
+                </top>
+                <center>
+                    <TextArea fx:id="genArea" editable="false" wrapText="false"
+                              promptText="Сгенерированный байткод"/>
+                </center>
+            </BorderPane>
+
+        </SplitPane>
+    </center>
+</BorderPane>

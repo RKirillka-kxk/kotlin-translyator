@@ -1,0 +1,9 @@
+fun main() {
+    var a : int = 1+2*(2+5)
+{val a: int= 34}
+    when (a) {
+        1 -> a = 10
+        in 2..5 -> a = 20
+        else -> a = 0
+    }
+}
